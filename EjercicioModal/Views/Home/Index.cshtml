@@ -1,0 +1,171 @@
+﻿<button type="button"
+        class="btn btn-primary"
+        data-bs-toggle="modal"
+        data-bs-target="#clienteModal">
+    Nuevo cliente
+</button>
+
+
+<div class="modal fade" id="clienteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <form id="formCliente">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Nuevo cliente</h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal">
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label>Nombre</label>
+
+                        <input type="text"
+                               name="Nombre"
+                               class="form-control">
+
+                        <span class="text-danger"
+                              data-error-for="Nombre">
+                        </span>
+                    </div>
+
+
+                    <div class="mb-3">
+                        <label>Apellido</label>
+
+                        <input type="text"
+                               name="Apellido"
+                               class="form-control">
+
+                        <span class="text-danger"
+                              data-error-for="Apellido">
+                        </span>
+                    </div>
+
+
+                    <div class="mb-3">
+                        <label>Teléfono</label>
+
+                        <input type="text"
+                               name="Telefono"
+                               class="form-control">
+
+                        <span class="text-danger"
+                              data-error-for="Telefono">
+                        </span>
+                    </div>
+
+
+                    <div class="mb-3">
+                        <label>Edad</label>
+
+                        <input type="number"
+                               name="Edad"
+                               class="form-control">
+
+                        <span class="text-danger"
+                              data-error-for="Edad">
+                        </span>
+                    </div>
+
+
+
+                </div>
+
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Guardar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts
+{
+    <script>
+
+        $(document).ready(function () {
+
+            $("#formCliente").on("submit", function (event) {
+
+                event.preventDefault();
+
+                const form = this;
+
+                // Limpiar errores anteriores
+                $(".text-danger[data-error-for]").text("");
+                $(".form-control").removeClass("is-invalid");
+
+
+                $.ajax({
+
+                    url: "/Home/Index",
+
+                    type: "POST",
+
+                    data: $(form).serialize(),
+
+                    success: function (response) {
+
+                        alert(response.message);
+
+                        form.reset();
+
+                    },
+
+                    error: function (xhr) {
+
+                        const response = xhr.responseJSON;
+
+                        if (!response?.errors) {
+
+                            alert("Ocurrió un error.");
+
+                            return;
+                        }
+
+
+                        $.each(response.errors, function (campo, mensajes) {
+
+                            $(`[data-error-for="${campo}"]`)
+                                .text(mensajes[0]);
+
+                            $(`[name="${campo}"]`)
+                                .addClass("is-invalid");
+
+                        });
+
+                    }
+
+                });
+
+            });
+
+        });
+    
+    </script>
+    
+    
+}
