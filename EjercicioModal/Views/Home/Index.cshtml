@@ -102,67 +102,101 @@
 
 
 
+
+<table id="tablaPersonas"
+       class="table table-striped">
+    <thead>
+    <tr>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Teléfono</th>
+        <th>Edad</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    </tbody>
+
+</table>
+
+
 @section Scripts
 {
     <script>
+        
+
+        
+        
 
         $(document).ready(function () {
 
-            $("#formCliente").on("submit", function (event) {
-
-                event.preventDefault();
-
-                const form = this;
-
-                // Limpiar errores anteriores
-                $(".text-danger[data-error-for]").text("");
-                $(".form-control").removeClass("is-invalid");
 
 
-                $.ajax({
+            // inicializar la tabla de clientes 
+            $("#tablaPersonas").DataTable({
 
-                    url: "/Home/Index",
+                ajax: {
+                    url: "/Home/GenerarPersonas",
+                    type: "GET"
+                },
 
-                    type: "POST",
-
-                    data: $(form).serialize(),
-
-                    success: function (response) {
-
-                        alert(response.message);
-
-                        form.reset();
-
-                    },
-
-                    error: function (xhr) {
-
-                        const response = xhr.responseJSON;
-
-                        if (!response?.errors) {
-
-                            alert("Ocurrió un error.");
-
-                            return;
-                        }
-
-
-                        $.each(response.errors, function (campo, mensajes) {
-
-                            $(`[data-error-for="${campo}"]`)
-                                .text(mensajes[0]);
-
-                            $(`[name="${campo}"]`)
-                                .addClass("is-invalid");
-
-                        });
-
-                    }
-
-                });
+                columns: [
+                    { data: "nombre" },
+                    { data: "apellido" },
+                    { data: "telefono" },
+                    { data: "edad" }
+                ],
+                pageLength: 5,
 
             });
 
+            
+            
+            @* $("#formCliente").on("submit", function (event) { *@
+            @* *@
+            @*     event.preventDefault(); *@
+            @* *@
+            @*     const form = this; *@
+            @* *@
+            @*     // Limpiar errores anteriores *@
+            @*     $(".text-danger[data-error-for]").text(""); *@
+            @*     $(".form-control").removeClass("is-invalid"); *@
+            @* *@
+            @* *@
+            @*     $.ajax({ *@
+            @*         url: "/Home/Index", *@
+            @*         type: "POST", *@
+            @*         data: $(form).serialize(), *@
+            @*         success: function (response) { *@
+            @* *@
+            @*             alert(response.message); *@
+            @*             form.reset(); *@
+            @*              *@
+            @*             tablaPersonas.ajax.reload(); *@
+            @* *@
+            @*         }, *@
+            @*         error: function (xhr) { *@
+            @*             const response = xhr.responseJSON; *@
+            @*             if (!response?.errors) { *@
+            @*                 alert("Ocurrió un error."); *@
+            @*                 return; *@
+            @*             } *@
+            @* *@
+            @*             $.each(response.errors, function (campo, mensajes) { *@
+            @* *@
+            @*                 $(`[data-error-for="${campo}"]`) *@
+            @*                     .text(mensajes[0]); *@
+            @* *@
+            @*                 $(`[name="${campo}"]`) *@
+            @*                     .addClass("is-invalid"); *@
+            @* *@
+            @*             }); *@
+            @*         } *@
+            @*     }); *@
+            @*      *@
+            @* }); *@
+            
+            
         });
     
     </script>

@@ -94,3 +94,4 @@
 /Users/luis/Desktop/EjercicioModal/EjercicioModal/obj/Debug/net9.0/EjercicioModal.pdb
 /Users/luis/Desktop/EjercicioModal/EjercicioModal/obj/Debug/net9.0/EjercicioModal.genruntimeconfig.cache
 /Users/luis/Desktop/EjercicioModal/EjercicioModal/obj/Debug/net9.0/ref/EjercicioModal.dll
+/Users/luis/Desktop/EjercicioModal/EjercicioModal/obj/Debug/net9.0/EjercicioModal.sourcelink.json
